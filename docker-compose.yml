@@ -1,0 +1,23 @@
+services:
+  transmission:
+    image: lscr.io/linuxserver/transmission:latest
+    container_name: transmission
+    environment:
+      - PUID=${PUID}
+      - PGID=${PGID}
+      - TZ=${TIMEZONE:-Etc/UTC}
+      - USER=admin
+      - PASS=${WEBUI_PASSWORD}
+    volumes:
+      - ${TRANSMISSION_CONFIG_FOLDER:-./data}:/config
+      - ${TRANSMISSION_TORRENT_FILES_FOLDER:-./torrent_files}:/watch
+      - ${TORRENTS_FOLDER}:/downloads
+    restart: unless-stopped
+    networks:
+      external:
+        ipv4_address: ${TRANSMISSION_IP}
+
+networks:
+  external:
+    external: true
+    name: ${EXTERNAL_NETWORK_NAME}
